@@ -1,0 +1,21 @@
+{
+  "name": "AnimalSafe - Denúncia e Proteção",
+  "short_name": "AnimalSafe",
+  "description": "Plataforma segura para denúncia de maus-tratos a animais.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#002147",
+  "theme_color": "#002147",
+  "icons": [
+    {
+      "src": "https://picsum.photos/seed/animalsafe-icon/192/192",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://picsum.photos/seed/animalsafe-icon/512/512",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
