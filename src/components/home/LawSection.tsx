@@ -8,7 +8,7 @@ export function LawSection() {
         {[...Array(20)].map((_, i) => (
           <div key={i} className="flex gap-16 whitespace-nowrap -rotate-12 mb-16">
             {[...Array(5)].map((_, j) => (
-              <span key={j} className="text-6xl font-black text-white">ANIMALSAFE</span>
+              <span key={j} className="text-6xl font-black text-white">ANIMALSAVE</span>
             ))}
           </div>
         ))}

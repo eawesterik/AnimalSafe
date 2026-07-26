@@ -16,13 +16,14 @@ import { AboutPage } from './components/pages/AboutPage';
 import { RightsPage } from './components/pages/RightsPage';
 import { DonationPage } from './components/pages/DonationPage';
 import { TransparencyPage } from './components/pages/TransparencyPage';
+import { MapPage } from './components/pages/MapPage';
 import { Skeleton, PageSkeleton } from './components/ui/Skeleton';
 import { FloatingReportButton } from './components/ui/FloatingReportButton';
 import { ShieldCheck } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
 export default function App() {
-  const [currentPage, setCurrentPage] = useState<'home' | 'report' | 'about' | 'rights' | 'donations' | 'transparency'>('home');
+  const [currentPage, setCurrentPage] = useState<'home' | 'report' | 'about' | 'rights' | 'donations' | 'transparency' | 'map'>('home');
   const [isLoading, setIsLoading] = useState(true);
 
   // Simulate initial app load
@@ -35,7 +36,7 @@ export default function App() {
     window.scrollTo(0, 0);
   }, [currentPage]);
 
-  const navigate = (page: 'home' | 'report' | 'about' | 'rights' | 'donations' | 'transparency') => {
+  const navigate = (page: 'home' | 'report' | 'about' | 'rights' | 'donations' | 'transparency' | 'map') => {
     setIsLoading(true);
     setCurrentPage(page);
     setTimeout(() => setIsLoading(false), 600);
@@ -69,7 +70,10 @@ export default function App() {
                   exit={{ opacity: 0, y: -10 }}
                   transition={{ duration: 0.3 }}
                 >
-                  <Hero onStartReport={() => navigate('report')} />
+                  <Hero 
+                    onStartReport={() => navigate('report')} 
+                    onNavigateRights={() => navigate('rights')}
+                  />
                   <EmergencyBar />
                   <WhatIsCrime onSeeAllRights={() => navigate('rights')} />
                   <LawSection />
@@ -134,6 +138,18 @@ export default function App() {
                   transition={{ duration: 0.3 }}
                 >
                   <TransparencyPage />
+                </motion.div>
+              )}
+
+              {currentPage === 'map' && (
+                <motion.div
+                  key="map"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.3 }}
+                >
+                  <MapPage />
                 </motion.div>
               )}
             </>

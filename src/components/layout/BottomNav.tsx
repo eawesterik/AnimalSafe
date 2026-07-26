@@ -1,14 +1,15 @@
-import { Home, Scale, Heart, HelpCircle } from 'lucide-react';
+import { Home, Scale, Heart, HelpCircle, Map } from 'lucide-react';
 
 interface BottomNavProps {
   currentPage: string;
-  onNavigate: (page: 'home' | 'report' | 'about' | 'rights' | 'donations' | 'transparency') => void;
+  onNavigate: (page: 'home' | 'report' | 'about' | 'rights' | 'donations' | 'transparency' | 'map') => void;
 }
 
 export function BottomNav({ currentPage, onNavigate }: BottomNavProps) {
   const navItems = [
     { id: 'home', icon: Home, label: 'Início' },
     { id: 'rights', icon: Scale, label: 'Leis' },
+    { id: 'map', icon: Map, label: 'Mapa' },
     { id: 'donations', icon: Heart, label: 'Doar' },
     { id: 'about', icon: HelpCircle, label: 'Sobre' },
   ];

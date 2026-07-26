@@ -11,7 +11,9 @@ import {
   CheckCircle2,
   Lock,
   EyeOff,
-  Upload
+  Upload,
+  Copy,
+  Check
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
@@ -32,7 +34,7 @@ interface FormData {
   phone: string;
 }
 
-const STORAGE_KEY = 'animalsafe_report_draft';
+const STORAGE_KEY = 'animalsave_report_draft';
 
 export function ReportForm({ onCancel }: ReportFormProps) {
   const [step, setStep] = useState<Step>(1);
@@ -51,6 +53,8 @@ export function ReportForm({ onCancel }: ReportFormProps) {
   });
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isPending, setIsPending] = useState(false);
+  const [isCopied, setIsCopied] = useState(false);
+  const [reportId] = useState(() => `AS-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}-${Math.random().toString(36).substring(2, 5).toUpperCase()}`);
 
   // Auto-save logic
   useEffect(() => {
@@ -73,6 +77,12 @@ export function ReportForm({ onCancel }: ReportFormProps) {
     setIsSubmitted(true);
   };
 
+  const handleCopy = () => {
+    navigator.clipboard.writeText(reportId);
+    setIsCopied(true);
+    setTimeout(() => setIsCopied(false), 2000);
+  };
+
   if (isSubmitted) {
     return (
       <div className="max-w-2xl mx-auto px-4 py-20 text-center">
@@ -91,14 +101,23 @@ export function ReportForm({ onCancel }: ReportFormProps) {
           Seu relato foi criptografado e encaminhado às autoridades competentes. 
           {formData.isAnonymous ? " Sua identidade está protegida pelo sigilo absoluto." : " Você será contatado se houver necessidade de novos detalhes."}
         </p>
-        <div className="p-6 bg-ice border border-gray-100 rounded-2xl mb-12 flex items-center gap-4 text-left">
-           <div className="w-12 h-12 bg-navy text-white rounded-lg flex items-center justify-center font-bold">
-              ID
+        <div className="p-6 bg-ice border border-gray-100 rounded-2xl mb-12 flex items-center justify-between gap-4 text-left">
+           <div className="flex items-center gap-4">
+              <div className="w-12 h-12 bg-navy text-white rounded-lg flex items-center justify-center font-bold">
+                 ID
+              </div>
+              <div>
+                 <p className="text-[10px] uppercase font-bold text-navy/70">Protocolo de Rastreamento</p>
+                 <p className="font-mono font-bold text-navy">{reportId}</p>
+              </div>
            </div>
-           <div>
-              <p className="text-[10px] uppercase font-bold text-gray-400">Protocolo de Rastreamento</p>
-              <p className="font-mono font-bold text-navy">AS-2026-9912-88B</p>
-           </div>
+           <button 
+            onClick={handleCopy}
+            className="bg-white border border-gray-200 p-3 rounded-xl hover:bg-gray-50 transition-colors flex items-center gap-2 font-bold text-xs text-navy"
+           >
+              {isCopied ? <Check className="w-4 h-4 text-green-500" /> : <Copy className="w-4 h-4" />}
+              {isCopied ? "COPIADO" : "COPIAR"}
+           </button>
         </div>
         <button 
           onClick={onCancel}
@@ -142,7 +161,7 @@ export function ReportForm({ onCancel }: ReportFormProps) {
               key={s} 
               className={`flex flex-col items-center gap-2 transition-all duration-300 ${step >= s ? 'opacity-100' : 'opacity-30'}`}
             >
-              <div className={`w-8 h-8 md:w-10 md:h-10 rounded-full flex items-center justify-center font-bold text-xs md:text-sm ${step === s ? 'bg-royal text-white ring-4 ring-royal/20' : step > s ? 'bg-navy text-white' : 'bg-gray-200 text-gray-500'}`}>
+              <div className={`w-8 h-8 md:w-10 md:h-10 rounded-full flex items-center justify-center font-bold text-xs md:text-sm ${step === s ? 'bg-royal text-navy ring-4 ring-royal/20' : step > s ? 'bg-navy text-white' : 'bg-gray-200 text-gray-500'}`}>
                 {s}
               </div>
               <span className="text-[8px] md:text-[10px] font-bold uppercase tracking-widest text-navy text-center">
@@ -304,13 +323,13 @@ export function ReportForm({ onCancel }: ReportFormProps) {
                       <EyeOff className="w-8 h-8" />
                     </div>
                   ) : (
-                    <div className="w-16 h-16 bg-royal text-white rounded-full flex items-center justify-center">
+                    <div className="w-16 h-16 bg-royal text-navy rounded-full flex items-center justify-center">
                       <UserCircle className="w-8 h-8" />
                     </div>
                   )}
                   <div>
                     <h4 className="text-xl font-black text-navy">{formData.isAnonymous ? "Denúncia Anônima" : "Denúncia Identificada"}</h4>
-                    <p className="text-sm text-gray-500 font-medium">
+                    <p className="text-sm text-navy/70 font-medium">
                       {formData.isAnonymous ? "Seus dados não serão registrados." : "Seus dados serão compartilhados com sigilo."}
                     </p>
                   </div>
@@ -349,7 +368,7 @@ export function ReportForm({ onCancel }: ReportFormProps) {
               <div className="p-8 bg-royal rounded-[32px] text-white">
                 <div className="flex items-center gap-2 mb-4">
                   <ShieldCheck className="w-6 h-6" />
-                  <span className="font-black uppercase tracking-widest text-sm">Garantia AnimalSafe</span>
+                  <span className="font-black uppercase tracking-widest text-sm">Garantia AnimalSave</span>
                 </div>
                 <p className="text-white/80 font-medium leading-relaxed">
                   Todos os dados são submetidos a um túnel de criptografia militar antes de chegarem à central do <strong>DEMA (Delegacia do Meio Ambiente)</strong>. O anonimato é garantido pelo Art. 5º da CF/88.
@@ -381,7 +400,7 @@ export function ReportForm({ onCancel }: ReportFormProps) {
                 className={`flex-1 md:flex-none px-8 py-3 rounded-lg font-black flex items-center justify-center gap-2 transition-all shadow-lg active:scale-95 text-xs ${
                   isPending 
                     ? 'bg-green-500 text-white shadow-green-200' 
-                    : 'bg-royal text-white hover:bg-navy shadow-royal/20'
+                    : 'bg-royal text-navy hover:bg-navy hover:text-white shadow-royal/20'
                 }`}
               >
                 {step === 4 ? (

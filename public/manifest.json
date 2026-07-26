@@ -1,6 +1,6 @@
 {
-  "name": "AnimalSafe - Denúncia e Proteção",
-  "short_name": "AnimalSafe",
+  "name": "AnimalSave - Denúncia e Proteção",
+  "short_name": "AnimalSave",
   "description": "Plataforma segura para denúncia de maus-tratos a animais.",
   "start_url": "/",
   "display": "standalone",

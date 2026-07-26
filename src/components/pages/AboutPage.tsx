@@ -17,7 +17,7 @@ export function AboutPage({ onNavigateTransparency }: { onNavigateTransparency: 
               Resgate, Proteção e <span className="text-royal">Segunda Chance.</span>
             </h1>
             <p className="text-lg md:text-xl text-gray-300 font-medium leading-relaxed">
-              O AnimalSafe nasceu da urgência em profissionalizar o combate aos maus-tratos. 
+              O AnimalSave nasceu da urgência em profissionalizar o combate aos maus-tratos. 
               Somos uma instituição que une tecnologia de denúncia com acolhimento real e transparente.
             </p>
           </motion.div>
@@ -28,12 +28,12 @@ export function AboutPage({ onNavigateTransparency }: { onNavigateTransparency: 
       <section className="py-16 md:py-24 max-w-7xl mx-auto px-4">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 md:gap-16 items-center">
           <div className="text-center md:text-left">
-            <div className="flex items-center justify-center md:justify-start gap-2 text-royal font-bold text-sm uppercase tracking-widest mb-4">
+            <div className="flex items-center justify-center md:justify-start gap-2 text-navy font-bold text-sm uppercase tracking-widest mb-4">
               <Users className="w-5 h-5" />
               <span>Nossa Estrutura</span>
             </div>
             <h2 className="text-3xl md:text-4xl font-black text-navy mb-6 md:mb-8 tracking-tight">Capacidade Técnica e Amor no Cuidado.</h2>
-            <p className="text-base md:text-lg text-gray-500 font-medium leading-relaxed mb-8">
+            <p className="text-base md:text-lg text-white font-medium leading-relaxed mb-8">
               Contamos com uma sede equipada para o primeiro atendimento. Todos os animais resgatados passam por triagem veterinária imediata antes de serem integrados ao nosso núcleo de reabilitação.
             </p>
             <div className="space-y-6">
@@ -43,7 +43,7 @@ export function AboutPage({ onNavigateTransparency }: { onNavigateTransparency: 
                 { title: "Núcleo de Adoção Técnica", text: "Processo rigoroso para garantir que o animal nunca mais sofra abusos." }
               ].map((item, i) => (
                 <div key={i} className="flex gap-4 p-6 bg-white rounded-2xl shadow-sm border border-gray-100">
-                  <div className="w-12 h-12 bg-royal/10 text-royal rounded-xl flex items-center justify-center shrink-0">
+                  <div className="w-12 h-12 bg-ice/10 text-ice rounded-xl flex items-center justify-center shrink-0">
                     <Shield className="w-6 h-6" />
                   </div>
                   <div>
@@ -62,10 +62,10 @@ export function AboutPage({ onNavigateTransparency }: { onNavigateTransparency: 
                    Avaliação imediata e estabilização de animais críticos.
                 </p>
              </div>
-             <div className="bg-royal p-6 md:p-12 rounded-[2rem] md:rounded-[3rem] text-white flex flex-col justify-center">
-                <Heart className="w-8 h-8 md:w-12 md:h-12 text-white mb-4 md:mb-6 opacity-30" />
+             <div className="bg-royal p-6 md:p-12 rounded-[2rem] md:rounded-[3rem] text-navy flex flex-col justify-center">
+                <Heart className="w-8 h-8 md:w-12 md:h-12 text-navy mb-4 md:mb-6 opacity-30" />
                 <h3 className="text-sm md:text-2xl font-black mb-2 md:mb-4 tracking-tighter">Reabilitação</h3>
-                <p className="text-white/80 text-[10px] md:text-sm font-medium leading-tight md:leading-relaxed">
+                <p className="text-navy/80 text-[10px] md:text-sm font-medium leading-tight md:leading-relaxed">
                    Ambiente controlado para recuperação física e psicológica.
                 </p>
              </div>
@@ -94,7 +94,7 @@ export function AboutPage({ onNavigateTransparency }: { onNavigateTransparency: 
               { icon: Target, title: "03. Ressocialização", text: "Interação monitorada com outros animais e humanos para preparo para o novo lar." }
             ].map((step, i) => (
               <div key={i} className="text-center group">
-                <div className="w-20 h-20 bg-ice text-royal rounded-[2rem] flex items-center justify-center mx-auto mb-8 group-hover:bg-royal group-hover:text-white transition-all transform group-hover:rotate-6">
+                <div className="w-20 h-20 bg-ice text-white rounded-[2rem] flex items-center justify-center mx-auto mb-8 group-hover:bg-royal group-hover:text-navy transition-all transform group-hover:rotate-6">
                   <step.icon className="w-10 h-10" />
                 </div>
                 <h3 className="text-xl font-bold text-navy mb-4">{step.title}</h3>
@@ -118,7 +118,7 @@ export function AboutPage({ onNavigateTransparency }: { onNavigateTransparency: 
             </p>
             <button 
               onClick={onNavigateTransparency}
-              className="bg-royal text-white px-8 py-4 rounded-xl font-black hover:bg-white hover:text-navy transition-all"
+              className="bg-royal text-navy px-8 py-4 rounded-xl font-black hover:bg-white hover:text-navy transition-all"
             >
               Acessar Portal da Transparência
             </button>

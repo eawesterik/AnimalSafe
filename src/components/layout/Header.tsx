@@ -1,10 +1,11 @@
-import { Shield, Menu, X } from 'lucide-react';
+import { Shield, Menu, X, Heart, Dog } from 'lucide-react';
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
+import { AnimalSaveLogo } from '../ui/AnimalSaveLogo';
 
 interface HeaderProps {
   currentPage: string;
-  onNavigate: (page: 'home' | 'report' | 'about' | 'rights' | 'donations' | 'transparency') => void;
+  onNavigate: (page: 'home' | 'report' | 'about' | 'rights' | 'donations' | 'transparency' | 'map') => void;
 }
 
 export function Header({ currentPage, onNavigate }: HeaderProps) {
@@ -17,6 +18,7 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
 
   const navLinks = [
     { id: 'rights', label: 'Guia de Direitos' },
+    { id: 'map', label: 'Mapa' },
     { id: 'about', label: 'Sobre' },
     { id: 'transparency', label: 'Transparência' },
     { id: 'donations', label: 'Doações' },
@@ -27,14 +29,11 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
       <div className="max-w-7xl mx-auto px-5 h-12 md:h-14 flex items-center justify-between">
         <button 
           onClick={() => handleNavigate('home')}
-          className="flex items-center gap-2 transition-opacity hover:opacity-80"
+          className="flex items-center gap-2.5 transition-transform active:scale-95 group"
         >
-          <div className="relative w-7 h-7 flex items-center justify-center">
-             <div className="absolute inset-0 bg-navy rounded-lg rotate-12"></div>
-             <div className="relative z-10 text-white font-black text-xs">A</div>
-          </div>
+          <AnimalSaveLogo size={36} className="shrink-0" />
           <div className="flex flex-col items-start leading-none text-left">
-            <span className="text-navy text-sm font-black tracking-tight">AnimalSafe</span>
+            <span className="text-navy text-sm font-black tracking-tight group-hover:text-royal transition-colors underline decoration-royal/30 decoration-2 underline-offset-2">AnimalSave</span>
           </div>
         </button>
 

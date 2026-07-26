@@ -19,6 +19,8 @@ import {
 import { motion } from 'motion/react';
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Legend } from 'recharts';
 
+import { AnimalSheetModal } from '../ui/AnimalSheetModal';
+
 const FINANCIAL_DATA = [
   { name: 'Saúde Animal', value: 4500, color: '#3154f3' }, // royal
   { name: 'Nutrição', value: 3200, color: '#0a192f' }, // navy
@@ -35,17 +37,24 @@ const TIMELINE = [
 
 const SUCCESS_STORIES = [
   { 
+    id: "JUBILEU",
+    name: "Jubileu", 
+    date: "15/02/2026", 
+    status: "Em Reabilitação", 
+    desc: "Um pinto preto cheio de energia resgatado em via pública. Hoje é o xodó da equipe."
+  },
+  { 
+    id: "MAX",
     name: "Max", 
     date: "10/03/2026", 
     status: "Pronto para Adoção", 
-    img: "https://picsum.photos/seed/max-recovery/400/300",
     desc: "Encontrado amarrado em terreno baldio. Hoje está 100% recuperado."
   },
   { 
+    id: "LUNA",
     name: "Luna", 
     date: "25/03/2026", 
     status: "Em Fisioterapia", 
-    img: "https://picsum.photos/seed/luna-recovery/400/300",
     desc: "Vítima de atropelamento sem socorro. Já voltou a dar os primeiros passos."
   }
 ];
@@ -53,6 +62,7 @@ const SUCCESS_STORIES = [
 export function TransparencyPage() {
   const [protocolRef, setProtocolRef] = useState('');
   const [searchResult, setSearchResult] = useState<string | null>(null);
+  const [selectedAnimal, setSelectedAnimal] = useState<string | null>(null);
 
   const handleTrack = (e: React.FormEvent) => {
     e.preventDefault();
@@ -61,8 +71,19 @@ export function TransparencyPage() {
     }
   };
 
+  const [isDownloading, setIsDownloading] = useState<string | null>(null);
+
+  const handleDownload = (name: string) => {
+    setIsDownloading(name);
+    setTimeout(() => {
+      setIsDownloading(null);
+      alert(`Download de "${name}" iniciado com sucesso.`);
+    }, 1500);
+  };
+
   return (
     <div className="bg-ice min-h-screen pb-24">
+      <AnimalSheetModal animalKey={selectedAnimal} onClose={() => setSelectedAnimal(null)} />
       {/* 1. Cabeçalho de Impacto */}
       <section className="bg-navy text-white pt-24 pb-12 relative overflow-hidden">
         <div className="absolute top-0 right-0 w-1/2 h-full bg-royal opacity-5 -skew-x-12 translate-x-1/4"></div>
@@ -113,7 +134,7 @@ export function TransparencyPage() {
            <section className="bg-white rounded-[2.5rem] p-8 md:p-12 shadow-xl shadow-navy/5 border border-gray-100">
               <div className="flex items-center justify-between mb-12">
                  <h2 className="text-2xl font-black text-navy flex items-center gap-3">
-                    <PieChartIcon className="w-6 h-6 text-royal" />
+                    <PieChartIcon className="w-6 h-6 text-ice" />
                     Fluxo Financeiro Mensal
                  </h2>
                  <div className="text-right">
@@ -170,24 +191,32 @@ export function TransparencyPage() {
                  <FileText className="w-24 h-24" />
               </div>
               <h2 className="text-2xl font-black text-navy mb-8 flex items-center gap-3">
-                 <ShieldCheck className="w-6 h-6 text-royal" />
+                 <ShieldCheck className="w-6 h-6 text-ice" />
                  Auditoria e Documentos
               </h2>
               <p className="text-gray-500 font-medium mb-10 leading-relaxed max-w-xl">
                  Todos os dados pessoais são omitidos em conformidade com a <strong className="text-navy">LGPD</strong>. Mantemos a prova social e jurídica de cada centavo investido.
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                 <button className="flex items-center justify-between p-6 bg-navy text-white rounded-2xl hover:bg-royal transition-all group font-bold">
+                 <button 
+                  onClick={() => handleDownload('Relatório Mensal PDF')}
+                  disabled={isDownloading !== null}
+                  className="flex items-center justify-between p-6 bg-navy text-white rounded-2xl hover:bg-royal transition-all group font-bold disabled:opacity-50"
+                 >
                     <div className="flex items-center gap-4">
-                       <Download className="w-5 h-5 opacity-50 group-hover:opacity-100" />
-                       <span>Relatório Mensal PDF</span>
+                       <Download className={`w-5 h-5 opacity-50 group-hover:opacity-100 ${isDownloading === 'Relatório Mensal PDF' ? 'animate-bounce' : ''}`} />
+                       <span>{isDownloading === 'Relatório Mensal PDF' ? 'Preparando...' : 'Relatório Mensal PDF'}</span>
                     </div>
                     <ChevronRight className="w-4 h-4 opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all" />
                  </button>
-                 <button className="flex items-center justify-between p-6 bg-ice text-navy rounded-2xl hover:bg-gray-100 transition-all group font-bold border border-gray-100">
+                 <button 
+                  onClick={() => handleDownload('Notas Fiscais (Drive)')}
+                  disabled={isDownloading !== null}
+                  className="flex items-center justify-between p-6 bg-ice text-navy rounded-2xl hover:bg-gray-100 transition-all group font-bold border border-gray-100 disabled:opacity-50"
+                 >
                     <div className="flex items-center gap-4">
-                       <ExternalLink className="w-5 h-5 text-royal opacity-50 group-hover:opacity-100" />
-                       <span>Notas Fiscais (Drive)</span>
+                       <ExternalLink className={`w-5 h-5 text-royal opacity-50 group-hover:opacity-100 ${isDownloading === 'Notas Fiscais (Drive)' ? 'animate-pulse' : ''}`} />
+                       <span>{isDownloading === 'Notas Fiscais (Drive)' ? 'Acessando...' : 'Notas Fiscais (Drive)'}</span>
                     </div>
                     <ChevronRight className="w-4 h-4 opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all" />
                  </button>
@@ -199,15 +228,15 @@ export function TransparencyPage() {
         <aside className="space-y-8">
            <section className="bg-white rounded-[2.5rem] p-8 shadow-xl shadow-navy/5 border border-gray-100">
               <h3 className="text-xl font-black text-navy mb-8 flex items-center gap-3">
-                 <Clock className="w-5 h-5 text-royal" />
+                 <Clock className="w-5 h-5 text-ice" />
                  Ações Recentes
               </h3>
               <div className="space-y-8 relative">
                  <div className="absolute left-6 top-2 bottom-2 w-0.5 bg-gray-100"></div>
                  {TIMELINE.map((item, i) => (
                     <div key={i} className="relative pl-12">
-                       <div className="absolute left-4 top-1.5 w-4 h-4 bg-white border-2 border-royal rounded-full z-10"></div>
-                       <span className="text-[10px] font-black text-royal uppercase tracking-widest mb-1 block">{item.date}</span>
+                       <div className="absolute left-4 top-1.5 w-4 h-4 bg-white border-2 border-ice rounded-full z-10"></div>
+                       <span className="text-[10px] font-black text-ice uppercase tracking-widest mb-1 block">{item.date}</span>
                        <h4 className="font-bold text-navy text-sm mb-1">{item.title}</h4>
                        <p className="text-xs text-gray-500 font-medium leading-relaxed">{item.desc}</p>
                     </div>
@@ -216,7 +245,7 @@ export function TransparencyPage() {
            </section>
 
            {/* 6. Protocolo de Rastreamento (TI Extra) */}
-           <section className="bg-royal rounded-[2.5rem] p-8 text-white shadow-xl shadow-royal/20">
+           <section className="bg-royal rounded-[2.5rem] p-8 text-navy shadow-xl shadow-royal/20">
               <h3 className="text-xl font-black mb-6 flex items-center gap-3">
                  <Search className="w-5 h-5" />
                  Rastrear Denúncia
@@ -227,9 +256,9 @@ export function TransparencyPage() {
                    value={protocolRef}
                    onChange={(e) => setProtocolRef(e.target.value)}
                    placeholder="Ex: AS-2026-X89" 
-                   className="w-full bg-white/10 border border-white/20 rounded-xl p-4 text-sm font-bold placeholder:text-white/40 outline-none focus:bg-white/20 transition-all"
+                   className="w-full bg-navy/5 border border-navy/10 rounded-xl p-4 text-sm font-bold placeholder:text-navy/40 outline-none focus:bg-navy/10 text-navy transition-all"
                  />
-                 <button className="w-full bg-white text-royal rounded-xl p-4 font-black text-sm hover:bg-navy hover:text-white transition-all">
+                 <button className="w-full bg-navy text-white rounded-xl p-4 font-black text-sm hover:bg-white hover:text-navy hover:border hover:border-navy/15 transition-all">
                     Consultar Status
                  </button>
               </form>
@@ -237,7 +266,7 @@ export function TransparencyPage() {
                 <motion.div 
                   initial={{ opacity: 0, height: 0 }}
                   animate={{ opacity: 1, height: 'auto' }}
-                  className="mt-6 p-4 bg-navy/30 rounded-xl border border-white/10 text-xs font-bold leading-relaxed"
+                  className="mt-6 p-4 bg-navy/10 rounded-xl border border-navy/10 text-xs font-bold leading-relaxed"
                 >
                    {searchResult}
                 </motion.div>
@@ -246,12 +275,12 @@ export function TransparencyPage() {
         </aside>
 
         {/* 5. Mural de Antes e Depois - Updated to be text-only */}
-        <section className="lg:col-span-3 py-16">
-           <div className="text-center mb-12">
+        <section className="lg:col-span-3 py-12 md:py-24">
+           <div className="text-center mb-16">
               <h2 className="text-4xl font-black text-navy mb-4 tracking-tight">O Resultado Real</h2>
-              <p className="text-gray-500 font-medium">Histórico detalhado de reabilitação financiado pela comunidade.</p>
+              <p className="text-white font-medium">Histórico detalhado de reabilitação financiado pela comunidade.</p>
            </div>
-           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {SUCCESS_STORIES.map((story, i) => (
                  <div key={i} className="bg-white rounded-[3rem] p-10 shadow-xl border border-gray-100 flex flex-col group relative overflow-hidden">
                     <div className="absolute top-0 right-0 p-8 opacity-5">
@@ -262,15 +291,19 @@ export function TransparencyPage() {
                           {story.status}
                        </div>
                        <span className="text-royal font-black text-xs uppercase tracking-widest flex items-center gap-2">
-                          <CheckCircle2 className="w-4 h-4" /> Caso #00{i+1}
+                          <CheckCircle2 className="w-4 h-4" /> Caso {story.id}
                        </span>
                     </div>
                     <h3 className="text-3xl font-black text-navy mb-4 tracking-tighter">Histórico: {story.name}</h3>
                     <p className="text-gray-500 font-medium leading-relaxed mb-8 relative z-10">
                        {story.desc} Entrada registrada em {story.date}. O tratamento envolveu triagem clínica completa e protocolo de ressocialização monitorada.
                     </p>
-                    <button className="bg-ice text-navy px-8 py-4 rounded-2xl font-bold hover:bg-royal hover:text-white transition-all text-sm self-start mt-auto">
+                    <button 
+                      onClick={() => setSelectedAnimal(story.id)}
+                      className="bg-navy text-white px-8 py-4 rounded-2xl font-bold hover:bg-royal transition-all text-sm self-start mt-auto relative z-10 flex items-center gap-2 active:scale-95"
+                    >
                        Ver Ficha Técnica Completa
+                       <ChevronRight className="w-4 h-4" />
                     </button>
                  </div>
               ))}

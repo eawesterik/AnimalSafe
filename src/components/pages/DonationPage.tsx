@@ -10,7 +10,8 @@ import {
   Medal, 
   Stethoscope, 
   ArrowRight,
-  Target
+  Target,
+  CheckCircle2
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
@@ -24,6 +25,17 @@ export function DonationPage() {
     { value: 100, icon: Medal, label: "Medicamentos Críticos" },
     { value: 200, icon: Heart, label: "Cirurgias e Reabilitação" }
   ];
+
+  const [isDonating, setIsDonating] = useState(false);
+  const [donateSuccess, setDonateSuccess] = useState(false);
+
+  const handleDonate = async () => {
+    setIsDonating(true);
+    await new Promise(resolve => setTimeout(resolve, 2000));
+    setIsDonating(false);
+    setDonateSuccess(true);
+    setTimeout(() => setDonateSuccess(false), 5000);
+  };
 
   return (
     <div className="bg-ice min-h-screen pb-24">
@@ -47,7 +59,7 @@ export function DonationPage() {
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
             >
-              <div className="inline-flex items-center gap-1.5 bg-royal px-3 py-1.5 rounded-full mb-6">
+              <div className="inline-flex items-center gap-1.5 bg-royal px-3 py-1.5 rounded-full mb-6 text-navy">
                 <Target className="w-4 h-4" />
                 <span className="text-[10px] font-black uppercase tracking-widest">Nossa Meta Ativa</span>
               </div>
@@ -82,12 +94,12 @@ export function DonationPage() {
                   <button 
                     key={impact.value}
                     onClick={() => setAmount(impact.value)}
-                    className={`p-4 rounded-2xl border-2 transition-all text-left flex flex-col gap-3 group ${amount === impact.value ? 'border-royal bg-royal/5' : 'border-gray-100 bg-ice hover:border-royal/20'}`}
+                    className={`p-4 rounded-2xl border-2 transition-all text-left flex flex-col gap-3 group ${amount === impact.value ? 'border-royal bg-royal/10 text-navy' : 'border-gray-100 bg-ice text-white hover:border-royal/20'}`}
                   >
-                    <impact.icon className={`w-6 h-6 transition-colors ${amount === impact.value ? 'text-royal' : 'text-gray-400 group-hover:text-royal'}`} />
+                    <impact.icon className={`w-6 h-6 transition-colors ${amount === impact.value ? 'text-navy' : 'text-white group-hover:text-navy'}`} />
                     <div>
-                      <span className="block text-lg md:text-xl font-black">R$ {impact.value}</span>
-                      <span className="text-[9px] font-bold uppercase text-gray-400">{impact.label}</span>
+                      <span className={`block text-lg md:text-xl font-black ${amount === impact.value ? 'text-navy' : 'text-white'}`}>R$ {impact.value}</span>
+                      <span className={`text-[9px] font-bold uppercase ${amount === impact.value ? 'text-navy/60' : 'text-white/80'}`}>{impact.label}</span>
                     </div>
                   </button>
                 ))}
@@ -102,7 +114,7 @@ export function DonationPage() {
                    <button 
                      key={m.id}
                      onClick={() => setMethod(m.id as any)}
-                     className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-lg font-bold transition-all text-xs ${method === m.id ? 'bg-white text-royal shadow-sm' : 'text-gray-400 hover:text-navy'}`}
+                     className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-lg font-bold transition-all text-xs ${method === m.id ? 'bg-white text-navy shadow-sm' : 'text-white/80 hover:text-navy'}`}
                    >
                      <m.icon className="w-3.5 h-3.5" />
                      {m.label}
@@ -110,9 +122,20 @@ export function DonationPage() {
                  ))}
               </div>
 
-              <button className="w-full bg-navy text-white py-4 rounded-xl font-black text-base hover:bg-royal transition-all shadow-xl shadow-navy/20 active:scale-95 flex items-center justify-center gap-2">
-                 DOAR R$ {amount},00 AGORA
-                 <ArrowRight className="w-5 h-5" />
+              <button 
+                onClick={handleDonate}
+                disabled={isDonating || donateSuccess}
+                className={`w-full py-4 rounded-xl font-black text-base transition-all shadow-xl active:scale-95 flex items-center justify-center gap-2 ${
+                  donateSuccess 
+                    ? 'bg-green-600 text-white' 
+                    : isDonating 
+                      ? 'bg-navy/70 text-white cursor-wait' 
+                      : 'bg-navy text-white hover:bg-royal shadow-navy/20'
+                }`}
+              >
+                 {donateSuccess ? "DOAÇÃO REALIZADA!" : isDonating ? "PROCESSANDO..." : `DOAR R$ ${amount},00 AGORA`}
+                 {!donateSuccess && !isDonating && <ArrowRight className="w-5 h-5" />}
+                 {donateSuccess && <CheckCircle2 className="w-5 h-5" />}
               </button>
               
               <p className="text-center text-[10px] font-bold text-gray-400 uppercase tracking-widest mt-6">Ambiente de Pagamento Seguro 100% Auditado</p>
@@ -125,7 +148,7 @@ export function DonationPage() {
       <section className="py-12 md:py-24 max-w-7xl mx-auto px-5">
         <div className="text-center mb-10 md:mb-16">
            <h2 className="text-2xl md:text-4xl font-black text-navy mb-3 tracking-tight">Por que doar?</h2>
-           <p className="text-gray-500 font-medium max-w-2xl mx-auto text-sm md:text-base">Sua doação é tratada com transparência absoluta.</p>
+           <p className="text-white font-medium max-w-2xl mx-auto text-sm md:text-base">Sua doação é tratada com transparência absoluta.</p>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-8">
            {[
@@ -165,7 +188,7 @@ export function DonationPage() {
                   "Max foi resgatado após 3 anos preso. Sua história inspira nossa rede a nunca desistir."
                </p>
                <div className="flex items-center gap-4 text-navy justify-center md:justify-start">
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-royal/10 text-royal rounded-full text-[9px] md:text-xs font-black uppercase">
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-navy/10 text-navy rounded-full text-[9px] md:text-xs font-black uppercase">
                      <TrendingUp className="w-3.5 h-3.5" />
                      <span>Sua doação salva</span>
                   </div>
